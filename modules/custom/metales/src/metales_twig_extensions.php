@@ -1,5 +1,7 @@
 <?php
 namespace Drupal\metales;
+use Twig\Extension\AbstractExtension;
+use Twig\TwigFunction;
 use Drupal\metales\Controller\PrecioMetal;
 
 /**
@@ -7,7 +9,7 @@ use Drupal\metales\Controller\PrecioMetal;
  *
  * @package Drupal\metales
  */
-class metales_twig_extensions extends \Twig_Extension {
+class metales_twig_extensions extends AbstractExtension {
 
   public function getName() {
     return 'metales';
@@ -15,7 +17,7 @@ class metales_twig_extensions extends \Twig_Extension {
 
   public function getFunctions() {
     return array(
-      new \Twig_SimpleFunction( 'precio_de_metal',
+      new TwigFunction( 'precio_de_metal',
         array($this, 'precio_de_metal')
       ),
     );

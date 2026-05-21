@@ -1,5 +1,7 @@
 <?php
 namespace Drupal\brokable_vistas;
+use Twig\Extension\AbstractExtension;
+use Twig\TwigFunction;
 use Drupal\brokable_vistas\Controller\vistas_Controller;
 
 /**
@@ -7,7 +9,7 @@ use Drupal\brokable_vistas\Controller\vistas_Controller;
  *
  * @package Drupal\YT_functions
  */
-class brokable_vistas_twig_extensions extends \Twig_Extension {
+class brokable_vistas_twig_extensions extends AbstractExtension  {
 
   public function getName() {
     return 'vista_de_brokable';
@@ -15,7 +17,7 @@ class brokable_vistas_twig_extensions extends \Twig_Extension {
 
   public function getFunctions() {
     return array(
-      new \Twig_SimpleFunction( 'vista_de_brokable',
+      new TwigFunction( 'vista_de_brokable',
         array($this, 'vista_de_brokable')
       ),
     );
