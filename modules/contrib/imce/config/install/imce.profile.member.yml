@@ -13,6 +13,9 @@ conf:
   thumbnail_style: ''
   thumbnail_grid_style: false
   ignore_usage: false
+  url_alter: false
+  image_extensions: 'jpg jpeg png gif webp avif'
+  lazy_dimensions: false
   folders:
     -
       path: 'users/user[user:uid]'
@@ -21,3 +24,4 @@ conf:
         upload_files: true
         delete_files: true
 langcode: en
+status: true

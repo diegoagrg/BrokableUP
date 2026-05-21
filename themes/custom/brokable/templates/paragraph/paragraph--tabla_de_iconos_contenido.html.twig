@@ -38,7 +38,7 @@
 
 <!-- _________________________ lista de contenidos _________________________ -->
   <ul class="tab_content_list">
-    {% for key, item in content.field_tabs if key|first != '#' %}
+    {% for key, item in content.field_tabs|filter((value, key) => key|first != '#') %}
 
       <li
         target-tab="{{ loop.index }}"

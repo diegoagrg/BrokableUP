@@ -3,6 +3,7 @@ jquery_minicolors:
   version: 2.2.4
   license:
       name: MIT
+      url: http://opensource.org/licenses/mit-license.php
   js:
     /libraries/jquery-minicolors/jquery.minicolors.min.js: {minified: true}
     js/jquery-minicolors.js: {}

@@ -3,14 +3,15 @@
 namespace Drupal\simple_facebook_pixel\EventSubscriber;
 
 use Drupal\commerce\Context;
+use Drupal\commerce_product\Entity\ProductVariationInterface;
+use Drupal\Component\EventDispatcher\Event;
 use Drupal\Core\Cache\Cache;
 use Drupal\Core\Config\ConfigFactory;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\simple_facebook_pixel\PixelBuilderService;
 use Drupal\state_machine\Event\WorkflowTransitionEvent;
-use Symfony\Component\EventDispatcher\Event;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
-use Symfony\Component\HttpKernel\Event\FilterResponseEvent;
+use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
 /**
@@ -98,7 +99,7 @@ class PixelSubscriber implements EventSubscriberInterface {
   /**
    * Invalidates page cache tags if needed.
    */
-  public function onKernelResponse(FilterResponseEvent $event) {
+  public function onKernelResponse(ResponseEvent $event) {
     $response = $event->getResponse();
 
     if (strpos($response->getContent(), 'CompleteRegistration') !== FALSE) {
@@ -121,7 +122,7 @@ class PixelSubscriber implements EventSubscriberInterface {
   /**
    * Adds AddToCart event.
    *
-   * @param \Symfony\Component\EventDispatcher\Event $event
+   * @param \Drupal\Component\EventDispatcher\Event $event
    *   The add to cart event.
    */
   public function addToCartEvent(Event $event) {
@@ -135,7 +136,7 @@ class PixelSubscriber implements EventSubscriberInterface {
   /**
    * Adds AddToWishlist event. Using Commerce Wishlist module.
    *
-   * @param \Symfony\Component\EventDispatcher\Event $event
+   * @param \Drupal\Component\EventDispatcher\Event $event
    *   The add to wishlist event.
    */
   public function addToWishlist(Event $event) {
@@ -149,7 +150,7 @@ class PixelSubscriber implements EventSubscriberInterface {
   /**
    * Adds AddToWishlist event. Using Flag module.
    *
-   * @param \Symfony\Component\EventDispatcher\Event $event
+   * @param \Drupal\Component\EventDispatcher\Event $event
    *   The add to wishlist event.
    */
   public function addToWishlistFlag(Event $event) {
@@ -212,13 +213,17 @@ class PixelSubscriber implements EventSubscriberInterface {
 
       /** @var \Drupal\commerce_order\Entity\OrderItem $item */
       foreach ($commerce_order->getItems() as $item) {
-        $skus[] = $item->getPurchasedEntity()->getSku();
+        $purchased_entity = $item->getPurchasedEntity();
 
-        $contents[] = [
-          'id' => $item->getPurchasedEntity()->getSku(),
-          'quantity' => $item->getQuantity(),
-          'item_price' => $item->getPurchasedEntity()->getPrice()->getNumber(),
-        ];
+        if ($purchased_entity instanceof ProductVariationInterface) {
+          $skus[] = $purchased_entity->getSku();
+
+          $contents[] = [
+            'id' => $purchased_entity->getSku(),
+            'quantity' => $item->getQuantity(),
+            'item_price' => $purchased_entity->getPrice()->getNumber(),
+          ];
+        }
       }
 
       $data = [

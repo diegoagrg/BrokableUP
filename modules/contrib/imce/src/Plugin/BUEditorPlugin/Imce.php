@@ -2,11 +2,11 @@
 
 namespace Drupal\imce\Plugin\BUEditorPlugin;
 
+use Drupal\bueditor\BUEditorPluginBase;
+use Drupal\bueditor\Entity\BUEditorEditor;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
 use Drupal\editor\Entity\Editor;
-use Drupal\bueditor\BUEditorPluginBase;
-use Drupal\bueditor\Entity\BUEditorEditor;
 use Drupal\imce\Imce as ImceMain;
 
 /**
@@ -23,7 +23,7 @@ class Imce extends BUEditorPluginBase {
    * {@inheritdoc}
    */
   // @codingStandardsIgnoreLine
-  public function alterEditorJS(array &$js, BUEditorEditor $bueditor_editor, Editor $editor = NULL) {
+  public function alterEditorJS(array &$js, BUEditorEditor $bueditor_editor, ?Editor $editor = NULL) {
     // Check selected file browser.
     if (isset($js['settings']['fileBrowser']) && $js['settings']['fileBrowser'] === 'imce') {
       // Check access.
@@ -53,7 +53,10 @@ class Imce extends BUEditorPluginBase {
         'class' => ['description'],
       ],
       'content' => [
-        '#markup' => $this->t('Configure <a href=":url">Imce File Manager</a>.', [':url' => Url::fromRoute('imce.admin')->toString()]),
+        '#markup' => $this->t(
+          'Configure <a href=":url">Imce File Manager</a>.',
+          [':url' => Url::fromRoute('imce.admin')->toString()]
+        ),
       ],
     ];
     // Set weight.
